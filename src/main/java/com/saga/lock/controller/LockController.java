@@ -3,6 +3,7 @@ package com.saga.lock.controller;
 
 import com.saga.lock.dto.CasUpdateDto;
 import com.saga.lock.dto.LockDto;
+import com.saga.lock.dto.ReleaseLockDto;
 import com.saga.lock.dto.reponse.AcquireLockDto;
 import com.saga.lock.entity.ResourceVersion;
 import com.saga.lock.service.LockService;
@@ -43,7 +44,7 @@ public class LockController {
     }
 
     @PostMapping("/release")
-    public ResponseEntity<?> release(@RequestBody LockDto dto) {
+    public ResponseEntity<?> release(@RequestBody ReleaseLockDto dto) {
         lockService.releaseLock(dto.getResourceType(), dto.getResourceId(), dto.getActorId());
         return ResponseEntity.noContent().build();
     }

@@ -12,13 +12,13 @@ import org.springframework.web.bind.annotation.*;
 import java.util.Map;
 
 @RestController
-@RequestMapping("/api/hold")
+@RequestMapping("/api")
 @RequiredArgsConstructor
 public class SoftLockController {
 
     private final RedisHoldService redisHoldService;
 
-    @PostMapping
+    @PostMapping("/hold")
     public ResponseEntity<?> createHold(@RequestBody RedisHoldDto redisHoldDto) {
         String res = redisHoldService.tryHold(
                     redisHoldDto.getResourceType(),
@@ -35,7 +35,7 @@ public class SoftLockController {
         }
     }
 
-    @DeleteMapping
+    @DeleteMapping("/hold/release")
     public ResponseEntity<Void> releaseHold(@RequestBody ReleaseHoldDto releaseHoldDto) {
         try {
             redisHoldService.releaseHold(releaseHoldDto.getResourceType(), releaseHoldDto.getResourceId(), releaseHoldDto.getActor());
